@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дневник читателя — Интерфейс</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff0f5;
+      color: #4a1525;
+      max-width: 760px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    h1, h2, h3 {
+      color: #9d174d;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #f9a8d4;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      border: 1px solid #f472b6;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      background-color: #db2777;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background-color: #be185d;
+    }
+    .book-item {
+      border-top: 1px solid #fbcfe8;
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    .status-msg {
+      margin-top: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Дневник читателя</h1>
+
+  <div class="card">
+    <h2>Настройка подключения к серверу</h2>
+    <div class="field">
+      <label for="serverUrlInput">Адрес сервера (например, http://localhost:8000)</label>
+      <input type="text" id="serverUrlInput" />
+    </div>
+    <button id="saveServerBtn">Сохранить и подключиться</button>
+    <div id="connectionStatus" class="status-msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>Добавить новую книгу</h2>
+    <div class="field">
+      <label for="bookTitleInput">Название книги</label>
+      <input type="text" id="bookTitleInput" />
+    </div>
+    <div class="field">
+      <label for="bookAuthorInput">Автор</label>
+      <input type="text" id="bookAuthorInput" />
+    </div>
+    <div class="field">
+      <label for="bookStatusSelect">Статус чтения</label>
+      <select id="bookStatusSelect">
+        <option value="planned">В планах</option>
+        <option value="reading">Читаю сейчас</option>
+        <option value="finished">Прочитано</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="bookRatingInput">Оценка (от 1 до 5, необязательно)</label>
+      <input type="number" id="bookRatingInput" min="1" max="5" />
+    </div>
+    <button id="addBookBtn">Добавить книгу</button>
+  </div>
+
+  <div class="card">
+    <h2>Список книг и заметок</h2>
+    <div id="booksContainer">Загрузка данных...</div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+name: Check Code and Run Tests
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Скачать код репозитория
+        uses: actions/checkout@v4
+
+      - name: Настроить Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Установить зависимости
+        run: npm ci
+
+      - name: Проверить стиль кода (ESLint)
+        run: npm run lint
+
+      - name: Запустить автотесты (Vitest)
+        run: npm test
