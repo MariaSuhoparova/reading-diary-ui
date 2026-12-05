@@ -106,10 +106,17 @@ async function renderBooks() {
 }
 
 saveServerBtn.addEventListener('click', async () => {
-  const newUrl = setServerUrl(serverUrlInput.value);
+  const raw = serverUrlInput.value.trim();
+  if (!raw.startsWith('http://') && !raw.startsWith('https://')) {
+    connectionStatus.textContent = 'Ошибка: адрес сервера должен начинаться с http:// или https://';
+    return;
+  }
+  const newUrl = setServerUrl(raw);
   serverUrlInput.value = newUrl;
+  connectionStatus.textContent = 'Проверка подключения...';
   await renderBooks();
 });
+
 
 addBookBtn.addEventListener('click', async () => {
   const title = document.getElementById('bookTitleInput').value.trim();
