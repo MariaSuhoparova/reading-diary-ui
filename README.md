@@ -20,3 +20,6 @@ docker run -d -p 8000:8000 ghcr.io/mariasuhoparova/reading-diary-app:latest
 - npm run lint — проверка оформления кода
 - npm test — запуск тестов
 - npm run build — сборка проекта
+
+## Ссылка на сайт
+https://github.io
